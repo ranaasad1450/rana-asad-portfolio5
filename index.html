@@ -52,6 +52,9 @@ input,textarea{width:100%;background:#111;color:var(--fg);border:1px solid #5555
 [hidden]{display:none!important}
 .avatar.slot{background:#111;color:var(--fg);border:3px dashed var(--acc);font:800 15px Archivo,sans-serif;text-align:center}.slot b{display:block;font-size:3.5rem;line-height:1;color:var(--acc)}
 .avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar{width:min(340px,100%);height:auto;aspect-ratio:auto;border-radius:0;background:none;border:3px solid var(--acc)}.avatar img{display:block;width:100%;height:auto}.avatar.slot{aspect-ratio:1;background:#111;border:3px dashed var(--acc)}
+/* PHOTO SIZE: change 340px (width) or 4/5 (shape: width/height) */
+.avatar,.avatar.slot{width:min(340px,100%);aspect-ratio:4/5}.avatar img{width:100%;height:100%;object-fit:cover;object-position:center top}
 footer{text-align:center;color:var(--mute);border-top:1px solid var(--line);padding-block:24px;font-size:14px}
 footer b{color:var(--acc)}
 .status{font-size:13px;color:var(--mute)}.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4dff88;margin-right:6px}
@@ -95,8 +98,14 @@ footer b{color:var(--acc)}
     <button style="background:#a99bff" data-c="#a99bff" aria-label="Purple"></button>
    </div>
   </div>
-  <div data-b style="text-align:center"><!-- MY PHOTO: put a file named photo.jpg next to this page -->
-   <div class="avatar slot" id="avatar"><span><b>+</b>Your photo</span></div>
+  <div data-b style="text-align:center"><!-- ===== MY PHOTO SECTION =====
+     Put your picture next to this file and name it photo.jpg or photo.jpeg.
+     To use another name, change src="photo.jpg" below. -->
+   <div class="avatar" id="avatar">
+     <img src="photo.jpg" alt="Rana Asad"
+       onerror="if(!this.dataset.tried){this.dataset.tried=1;this.src='photo.jpeg'}else{this.parentNode.classList.add('slot');this.parentNode.innerHTML='<span><b>+</b>Your photo</span>'}">
+   </div>
+   <!-- ===== END PHOTO SECTION ===== -->
    <label class="btn alt" id="pick" hidden style="margin-top:16px">Choose &amp; crop photo<input type="file" id="file" accept="image/*" hidden></label>
    <a class="btn" id="save" download="photo.jpg" hidden style="margin-top:16px">Download photo.jpg</a></div>
  </div>
@@ -161,7 +170,7 @@ copy.onclick=()=>{const sel=()=>{getSelection().selectAllChildren(mail);copy.tex
 
 /* photo from the server; without a server, allow a local preview */
 function photo(src){const i=new Image();i.alt='Rana Asad';i.onload=()=>{avatar.classList.remove('slot');avatar.replaceChildren(i)};i.src=src}
-fetch('api/health').then(r=>r.ok?r.json():Promise.reject()).then(d=>{photo(d.photo?'photo?'+d.photo:'photo.jpg')}).catch(()=>{photo('photo.jpg')});
+fetch('api/health').then(r=>r.ok?r.json():Promise.reject()).then(d=>{if(d.photo)photo('photo?'+d.photo)}).catch(()=>{});
 file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;stopTour();
  const b=await cropPhoto(f);if(!b)return;const u=URL.createObjectURL(b);photo(u);
  if(location.protocol==='file:'){save.href=u;save.hidden=false}};
@@ -183,8 +192,7 @@ function cropPhoto(file){return new Promise(done=>{
   let z=1,x=(800-img.width*base)/2,y=(800-img.height*base)/2,last=null;
   const draw=guide=>{const w=img.width*base*z,h=img.height*base*z;
    x=Math.min(0,Math.max(800-w,x));y=Math.min(0,Math.max(800-h,y));
-   g.fillStyle='#fff';g.fillRect(0,0,800,800);g.drawImage(img,x,y,w,h);
-   if(guide){g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.rect(0,0,800,800);g.moveTo(798,400);g.arc(400,400,398,0,Math.PI*2);g.fill('evenodd')}};
+   g.fillStyle='#fff';g.fillRect(0,0,800,800);g.drawImage(img,x,y,w,h);};
   zoom.oninput=()=>{const n=+zoom.value;x=400-(400-x)*n/z;y=400-(400-y)*n/z;z=n;draw(true)};
   c.onpointerdown=e=>{last=e;c.setPointerCapture(e.pointerId)};
   c.onpointermove=e=>{if(!last)return;const k=800/c.clientWidth;x+=(e.clientX-last.clientX)*k;y+=(e.clientY-last.clientY)*k;last=e;draw(true)};
