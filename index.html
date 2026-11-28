@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>Rana Asad Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;600;800&display=swap">
+<style>
+/* layout: single column of full sections, built block by block by coloured cursors */
+:root{--bg:#050505;--fg:#f4f4ef;--mute:#a3a39b;--line:#2a2a27;--acc:#eaff2f;--on:#080808;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:hidden}
+.wrap{max-width:1120px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-block:18px}
+nav a{color:var(--fg);text-decoration:none;font-size:14px;margin-right:18px}
+nav a:hover{color:var(--acc)}
+.logo{font-weight:800}.logo b{background:var(--acc);color:var(--on);padding:3px 7px;margin-right:8px}
+h1,h2,h3,.disp{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;line-height:1.05;margin:0}
+h2{font-size:clamp(2.4rem,7vw,4.6rem);margin-bottom:24px}
+.ghost{font-size:clamp(3.4rem,19vw,14rem);color:transparent;-webkit-text-stroke:2px var(--acc);opacity:.75;text-align:center;white-space:nowrap;line-height:1}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:center;margin-top:-1vw}
+.hero>*{min-width:0}
+h1{font-size:clamp(3.4rem,10vw,7rem)}
+h1 span{display:inline-block;background:var(--fg);color:var(--on);padding:0 14px}
+.hello{font-weight:800;font-size:1.4rem}
+.btn{display:inline-block;background:var(--acc);color:var(--on);border:2px solid var(--acc);font:800 15px Archivo,sans-serif;padding:11px 20px;text-decoration:none;cursor:pointer;margin:0 10px 10px 0}
+.btn.alt{background:none;color:var(--fg);border-color:var(--line)}
+.avatar{width:min(300px,75%);aspect-ratio:1;border-radius:50%;background:var(--acc);color:var(--on);display:grid;place-items:center;font-size:6rem;margin:auto}
+.sw{display:flex;gap:10px;margin-top:18px;align-items:center;font-size:13px;color:var(--mute)}
+.sw button{width:26px;height:26px;border-radius:50%;border:2px solid var(--fg);cursor:pointer}
+:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+section{padding-block:64px;scroll-margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}.two>*{min-width:0}
+blockquote{border-left:4px solid var(--acc);margin:24px 0;padding-left:16px;font-weight:800}
+.time{list-style:none;padding:0;margin:0}
+.time li{display:grid;grid-template-columns:110px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:16px 0}
+.time .disp{color:var(--acc);font-size:1.7rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+.card{border-right:1px solid var(--line);min-width:0}.card:last-child{border:0}
+.card svg{width:100%;height:170px;display:block;border-bottom:1px solid var(--line);fill:none;stroke:var(--fg);stroke-width:2}
+.card svg .a{fill:var(--acc);stroke:none}
+.card div{padding:20px}.card h3{font-size:1.8rem;margin:8px 0}
+.tag{background:var(--acc);color:var(--on);font-size:12px;font-weight:800;padding:2px 8px}
+.row{display:grid;grid-template-columns:130px 1fr;gap:12px;border-bottom:1px solid var(--line);padding:18px 0}
+.row p{margin:0;display:flex;flex-wrap:wrap;gap:6px 20px;font:1.4rem Anton,Impact,sans-serif;text-transform:uppercase}
+.row p span:first-child{background:var(--acc);color:var(--on);padding:0 8px}
+.end{text-align:center}
+canvas{width:100%;height:280px;display:block}
+form{max-width:520px;margin:0 auto 28px;display:grid;gap:12px;justify-items:stretch}
+input,textarea{width:100%;background:#111;color:var(--fg);border:1px solid #55554f;padding:12px;font:inherit}
+[hidden]{display:none!important}
+.avatar.slot{background:#111;color:var(--fg);border:3px dashed var(--acc);font:800 15px Archivo,sans-serif;text-align:center}.slot b{display:block;font-size:3.5rem;line-height:1;color:var(--acc)}
+.avatar{overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}
+footer{text-align:center;color:var(--mute);border-top:1px solid var(--line);padding-block:24px;font-size:14px}
+footer b{color:var(--acc)}
+.status{font-size:13px;color:var(--mute)}.status::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#4dff88;margin-right:6px}
+.ghost{filter:drop-shadow(0 0 14px color-mix(in srgb,var(--acc) 55%,transparent));-webkit-text-fill-color:color-mix(in srgb,var(--acc) 9%,transparent);transition:-webkit-text-stroke-color .5s}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:0;margin:0}
+.steps li{border-top:3px solid var(--acc);padding-top:14px;min-width:0}.steps h3{font-size:1.7rem;margin-bottom:6px}.steps p{margin:0;color:var(--mute)}
+#intro{position:fixed;inset:0;z-index:40;background:var(--bg);display:grid;place-items:center}
+#intro .mark{background:#d8d8d2;color:#080808;font:800 18px Archivo,sans-serif;padding:8px 10px}
+#intro .bar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#4d9fff;transform-origin:left;animation:load 2.2s ease forwards}
+#intro button{position:absolute;bottom:28px}
+@keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.orbit{position:absolute;left:50%;top:50%;animation:orbit 2.4s linear infinite;animation-delay:var(--d)}
+@keyframes orbit{from{transform:rotate(0) translateX(78px) rotate(0)}to{transform:rotate(360deg) translateX(78px) rotate(-360deg)}}
+#tour{position:fixed;z-index:30;margin:0;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:#111;color:var(--fg);border:1px solid #55554f;padding:9px 14px;font:800 13px Archivo,sans-serif;cursor:pointer}
+.building{position:relative;outline:1px solid #4d9fff;background:linear-gradient(#4d9fff,#4d9fff) 0 0/7px 7px no-repeat,linear-gradient(#4d9fff,#4d9fff) 100% 0/7px 7px no-repeat,linear-gradient(#4d9fff,#4d9fff) 0 100%/7px 7px no-repeat,linear-gradient(#4d9fff,#4d9fff) 100% 100%/7px 7px no-repeat,#4d9fff33!important;color:transparent!important;-webkit-text-stroke:0!important;-webkit-text-fill-color:transparent!important;filter:none!important;border-color:transparent!important}
+.building::after{content:attr(data-size);position:absolute;left:50%;bottom:-9px;transform:translateX(-50%);background:#4d9fff;color:#000;-webkit-text-fill-color:#000;font:800 9px/1.6 Archivo,sans-serif;padding:0 5px;white-space:nowrap;text-transform:none}
+.cur{position:fixed;left:0;top:0;z-index:20;pointer-events:none;transition:transform .35s ease,opacity .4s;font:800 10px Archivo,sans-serif;color:#000}
+.cur i{display:block;width:14px;height:18px;background:var(--c);clip-path:polygon(0 0,100% 65%,45% 68%,15% 100%)}
+.cur b{background:var(--c);padding:1px 6px;margin-left:10px;border-radius:8px}
+@media(max-width:960px){.cards{grid-template-columns:1fr}.card{border-right:0;border-bottom:1px solid var(--line)}.steps{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.steps{grid-template-columns:1fr}.row,.time li{grid-template-columns:1fr!important;gap:6px!important}}
+@media(max-width:760px){h1{font-size:clamp(2.8rem,15vw,5rem)}.hero{margin-top:16px}section{padding-block:44px}nav .links{display:flex;width:100%;justify-content:space-between}nav .links a{margin:0;padding:8px 4px}.status{width:100%}.btn{padding:13px 20px}.sw{flex-wrap:wrap}.sw button{width:34px;height:34px}.cur b{display:none}.hero,.two,.cards{grid-template-columns:1fr}.card{border-right:0;border-bottom:1px solid var(--line)}.row,.time li{grid-template-columns:80px 1fr}}
+</style>
+
+<div id="intro" hidden><span class="mark">RA</span><span class="bar"></span><button class="btn alt" id="skip">Skip</button></div>
+<button id="tour" hidden>Replay intro</button>
+<div class="wrap">
+<nav data-b><span class="logo"><b>RA</b>Rana Asad</span><span class="links"><a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></span><span class="status">Open to work</span></nav>
+<header>
+ <div class="ghost disp" data-b aria-hidden="true">DEVELOPER</div>
+ <div class="hero">
+  <div>
+   <div class="hello" data-b>Hello, I'm</div>
+   <h1 data-b><span>RANA ASAD.</span></h1>
+   <p data-b><strong>Frontend Developer &amp; UI/UX Designer.</strong> I design clear, friendly interfaces and build them into fast websites that work on phones and computers.</p>
+   <div data-b><a class="btn" href="#work">See my work</a><a class="btn alt" href="#contact">Contact me</a></div>
+   <div class="sw" data-b>Theme:
+    <button style="background:#eaff2f" data-c="#eaff2f" aria-label="Yellow"></button>
+    <button style="background:#4dffa0" data-c="#4dffa0" aria-label="Green"></button>
+    <button style="background:#ff6b5e" data-c="#ff6b5e" aria-label="Red"></button>
+    <button style="background:#a99bff" data-c="#a99bff" aria-label="Purple"></button>
+   </div>
+  </div>
+  <div data-b style="text-align:center"><!-- MY PHOTO: put a file named photo.jpg next to this page -->
+   <div class="avatar slot" id="avatar"><span><b>+</b>Your photo</span></div>
+   <label class="btn alt" id="pick" hidden style="margin-top:16px">Choose &amp; crop photo<input type="file" id="file" accept="image/*" hidden></label>
+   <a class="btn" id="save" download="photo.jpg" hidden style="margin-top:16px">Download photo.jpg</a></div>
+ </div>
+</header>
+
+<section id="about" class="two">
+ <div><h2 data-b>How I got here</h2>
+  <p data-b>I'm Rana Asad, a frontend developer and UI/UX designer who likes turning ideas into working websites. <em>(Sample text: apni asal kahani yahan likhein.)</em></p>
+  <blockquote data-b>Build it simple. Make it work. Then make it shine.</blockquote></div>
+ <ul class="time">
+  <li data-b><span class="disp">Step 1</span><span>Learned HTML and CSS. <em>(sample)</em></span></li>
+  <li data-b><span class="disp">Step 2</span><span>Added JavaScript and built small apps. <em>(sample)</em></span></li>
+  <li data-b><span class="disp">Step 3</span><span>Built complete websites. <em>(sample)</em></span></li>
+  <li data-b><span class="disp">Now</span><span>Open to new projects.</span></li>
+ </ul>
+</section>
+
+<section id="process"><h2 data-b>How I design</h2>
+ <ol class="steps">
+  <li data-b><h3>1. Research</h3><p>Learn who will use it and what they need to get done.</p></li>
+  <li data-b><h3>2. Wireframe</h3><p>Plan the layout and user flow before adding colour.</p></li>
+  <li data-b><h3>3. Prototype</h3><p>Make a clickable design and fix what confuses people.</p></li>
+  <li data-b><h3>4. Build</h3><p>Turn the design into a fast, responsive frontend.</p></li>
+ </ol>
+</section>
+
+<section id="work"><h2 data-b>Things I've built</h2><p data-b>Sample projects. Replace these with your own.</p>
+ <div class="cards">
+  <article class="card" data-b><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="40" y="25" width="120" height="70"/><path d="M25 105h150"/><rect class="a" x="55" y="40" width="50" height="10"/><rect class="a" x="55" y="60" width="90" height="22"/></svg><div><span class="tag">SAMPLE</span><h3>Business site</h3><p>A fast website for a local business with services and contact details.</p></div></article>
+  <article class="card" data-b><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="70" y="10" width="60" height="100" rx="8"/><rect class="a" x="80" y="24" width="40" height="30"/><path d="M80 68h40M80 82h28"/></svg><div><span class="tag">SAMPLE</span><h3>Online store</h3><p>A mobile-friendly product catalogue with a simple order flow.</p></div></article>
+  <article class="card" data-b><svg viewBox="0 0 200 120" aria-hidden="true"><path d="M30 20v85h145"/><rect class="a" x="50" y="70" width="22" height="35"/><rect class="a" x="90" y="45" width="22" height="60"/><rect class="a" x="130" y="25" width="22" height="80"/></svg><div><span class="tag">SAMPLE</span><h3>Dashboard</h3><p>A clear screen for tracking sales, tasks and progress.</p></div></article>
+ </div>
+</section>
+
+<section id="skills"><h2 data-b>What I build with</h2>
+ <div class="row" data-b><span>Frontend</span><p><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React</span></p></div>
+ <div class="row" data-b><span>UI/UX</span><p><span>Wireframing</span><span>Prototyping</span><span>User flows</span><span>Design systems</span></p></div>
+ <div class="row" data-b><span>Tools</span><p><span>Git</span><span>GitHub</span><span>Figma</span></p></div>
+</section>
+
+<section id="contact" class="end">
+ <canvas id="fx" aria-hidden="true"></canvas>
+ <h2 data-b>Got something to build?</h2>
+ <p data-b>I take on UI/UX design and frontend work.</p>
+ <form id="form" data-b>
+  <input id="n" name="name" placeholder="Your name" aria-label="Your name" required maxlength="80">
+  <input id="e" name="email" type="email" placeholder="Your email" aria-label="Your email" required maxlength="120">
+  <textarea id="m" name="message" placeholder="Your message" aria-label="Your message" required maxlength="2000" rows="4"></textarea>
+  <button class="btn" type="submit" style="margin:0">Send message</button><p id="status" role="status"></p>
+ </form>
+ <button class="btn" id="copy" data-b>Copy email</button>
+ <p id="mail" style="user-select:all">ranaasadsaeed65@gmail.com</p>
+</section>
+<footer>Developed by <b>RANA ASAD</b></footer>
+</div>
+
+<script>
+const root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>root.style.setProperty('--acc',b.dataset.c));
+copy.onclick=()=>{const sel=()=>{getSelection().selectAllChildren(mail);copy.textContent='Email selected'};
+ navigator.clipboard?navigator.clipboard.writeText(mail.textContent).then(()=>copy.textContent='Copied',sel):sel()};
+
+/* photo from the server; without a server, allow a local preview */
+function photo(src){const i=new Image();i.alt='Rana Asad';i.onload=()=>{avatar.classList.remove('slot');avatar.replaceChildren(i)};i.src=src}
+fetch('api/health').then(r=>r.ok?r.json():Promise.reject()).then(d=>{photo(d.photo?'photo?'+d.photo:'photo.jpg')}).catch(()=>{photo('photo.jpg')});
+file.onchange=async()=>{const f=file.files[0];file.value='';if(!f)return;stopTour();
+ const b=await cropPhoto(f);if(!b)return;const u=URL.createObjectURL(b);photo(u);
+ if(location.protocol==='file:'){save.href=u;save.hidden=false}};
+form.onsubmit=async ev=>{ev.preventDefault();const out=document.getElementById('status');out.textContent='Sending...';
+ try{const r=await fetch('api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});
+  if(!r.ok)throw 0;form.reset();out.textContent='Message sent.'}
+ catch{out.textContent='Message was not sent. Please email me at ranaasadsaeed65@gmail.com'}};
+
+/* photo cropper: drag to move, slider to zoom; resolves a square JPEG or null */
+function cropPhoto(file){return new Promise(done=>{
+ const url=URL.createObjectURL(file),img=new Image();
+ img.onerror=()=>{URL.revokeObjectURL(url);done(null)};
+ img.onload=()=>{
+  const d=document.createElement('dialog');d.id='cropper';
+  d.style.cssText='background:#111;color:#f4f4ef;border:1px solid #555;padding:16px;text-align:center;max-width:92vw';
+  d.innerHTML='<p style="margin:0 0 10px">Drag to move, slide to zoom</p><canvas width="800" height="800" style="width:min(300px,70vw);height:auto;aspect-ratio:1;touch-action:none;cursor:move"></canvas><br><input type="range" aria-label="Zoom" min="1" max="4" step="0.01" value="1" style="width:min(300px,70vw)"><br><button type="button" data-ok style="padding:10px 18px;margin:6px;font-weight:700;cursor:pointer">Use photo</button><button type="button" data-no style="padding:10px 18px;margin:6px;cursor:pointer">Cancel</button>';
+  document.body.append(d);
+  const c=d.querySelector('canvas'),g=c.getContext('2d'),zoom=d.querySelector('input'),base=800/Math.min(img.width,img.height);
+  let z=1,x=(800-img.width*base)/2,y=(800-img.height*base)/2,last=null;
+  const draw=guide=>{const w=img.width*base*z,h=img.height*base*z;
+   x=Math.min(0,Math.max(800-w,x));y=Math.min(0,Math.max(800-h,y));
+   g.fillStyle='#fff';g.fillRect(0,0,800,800);g.drawImage(img,x,y,w,h);
+   if(guide){g.fillStyle='rgba(0,0,0,.6)';g.beginPath();g.rect(0,0,800,800);g.moveTo(798,400);g.arc(400,400,398,0,Math.PI*2);g.fill('evenodd')}};
+  zoom.oninput=()=>{const n=+zoom.value;x=400-(400-x)*n/z;y=400-(400-y)*n/z;z=n;draw(true)};
+  c.onpointerdown=e=>{last=e;c.setPointerCapture(e.pointerId)};
+  c.onpointermove=e=>{if(!last)return;const k=800/c.clientWidth;x+=(e.clientX-last.clientX)*k;y+=(e.clientY-last.clientY)*k;last=e;draw(true)};
+  c.onpointerup=c.onpointercancel=()=>last=null;
+  const close=v=>{d.close();d.remove();URL.revokeObjectURL(url);done(v)};
+  d.querySelector('[data-ok]').onclick=()=>{draw(false);c.toBlob(close,'image/jpeg',.9)};
+  d.querySelector('[data-no]').onclick=()=>close(null);
+  d.oncancel=e=>{e.preventDefault();close(null)};
+  d.showModal();draw(true)};
+ img.src=url})}
+
+/* intro, then the page builds itself like a design canvas */
+const COL=['#ff5a5a','#4dff88','#4db5ff','#ffd23f','#c58bff','#ffffff'],ROLE=['design','layout','code','style','motion','test'];
+const cursor=i=>{const e=document.createElement('div');e.className='cur';e.style.cssText=`--c:${COL[i]};opacity:0`;e.setAttribute('aria-hidden','true');e.innerHTML=`<i></i><b>${ROLE[i]}</b>`;document.body.append(e);return e};
+const setAcc=c=>root.style.setProperty('--acc',c);
+let picked=false,touring=false,timers=[];
+const later=(f,ms)=>timers.push(setTimeout(f,ms));
+document.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>picked=true));
+function stopTour(){touring=false;tour.textContent='Replay intro'}
+['wheel','touchstart','keydown','mousedown'].forEach(n=>addEventListener(n,e=>{if(touring&&e.target!==tour)stopTour()},{passive:true}));
+function startTour(){touring=true;tour.textContent='Stop auto scroll';let y=scrollY,last;
+ requestAnimationFrame(function step(t){if(!touring)return;y+=Math.min(t-(last||t),50)*(innerWidth<760?.2:.24);last=t;scrollTo({top:y,behavior:'instant'});
+  if(y+innerHeight>=document.documentElement.scrollHeight-2)return stopTour();requestAnimationFrame(step)})}
+tour.onclick=()=>{if(touring)return stopTour();scrollTo({top:0,behavior:'instant'});location.reload()};
+if(!still&&'IntersectionObserver'in window){
+ const cs=COL.map((c,i)=>cursor(i)),els=[...document.querySelectorAll('[data-b]')];
+ const move=(c,x,y)=>{c.style.opacity=1;c.style.transform=`translate(${Math.max(0,Math.min(x,innerWidth-70))}px,${y}px)`};
+ setAcc('#d8d8d2');tour.hidden=false;intro.hidden=false;
+ const orbit=COL.map((c,i)=>{const o=document.createElement('div');o.className='orbit';o.style.setProperty('--d',`-${i*.4}s`);const k=cursor(i);k.style.position='static';k.style.opacity=1;o.append(k);intro.append(o);return o});
+ els.forEach(e=>e.classList.add('building'));
+ let started=false;
+ const begin=()=>{if(started)return;started=true;intro.hidden=true;orbit.forEach(o=>o.remove());
+  els.forEach(e=>{const r=e.getBoundingClientRect();e.dataset.size=`${Math.round(r.width)} × ${Math.round(r.height)}`});
+  let n=0,q=0,idle;
+  const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);
+   const el=x.target,d=q++*140;
+   setTimeout(()=>{const r=el.getBoundingClientRect();move(cs[n++%6],r.left+r.width*Math.random(),r.top+r.height/2)},d+250);
+   setTimeout(()=>{el.classList.remove('building');q--;clearTimeout(idle);idle=setTimeout(drift,700)},d+750)}));
+  const drift=()=>cs.forEach(c=>move(c,Math.random()*innerWidth,60+Math.random()*(innerHeight-120)));
+  cs.forEach(c=>move(c,Math.random()*innerWidth,Math.random()*innerHeight));
+  els.forEach(e=>io.observe(e));setInterval(drift,2200);
+  ['#ff3b5c','#4dffa0','#eaff2f'].forEach((c,i)=>later(()=>{if(!picked)setAcc(c)},2600+i*850));
+  later(startTour,5600);
+  ['wheel','touchstart','keydown','mousedown'].forEach(n=>addEventListener(n,()=>timers.forEach((t,i)=>i===timers.length-1&&clearTimeout(t)),{once:true,passive:true}));
+ };
+ skip.onclick=e=>{e.stopPropagation();begin()};
+ skip.onmousedown=e=>e.stopPropagation();
+ setTimeout(begin,2300);
+}
+
+/* particle finale: name, heart, hire me */
+const g=fx.getContext('2d'),words=['RANA','♥','ASAD','HIRE ME'];let W,H,pts=[],w=0,on=false;
+function shape(){const o=document.createElement('canvas');o.width=W;o.height=H;const x=o.getContext('2d');
+ let s=H*.7;x.font=`${s}px Anton,Impact,sans-serif`;s*=Math.min(1,W*.9/x.measureText(words[w]).width);
+ x.font=`${s}px Anton,Impact,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff';x.fillText(words[w],W/2,H/2);
+ const d=x.getImageData(0,0,W,H).data,t=[];for(let y=0;y<H;y+=5)for(let i=0;i<W;i+=5)if(d[(y*W+i)*4+3]>128)t.push([i,y]);
+ pts=t.map((p,i)=>{const a=pts[i]||{x:Math.random()*W,y:Math.random()*H};a.tx=p[0];a.ty=p[1];return a})}
+function draw(){g.clearRect(0,0,W,H);g.fillStyle=getComputedStyle(root).getPropertyValue('--acc');
+ for(const p of pts){p.x+=(p.tx-p.x)*(still?1:.08);p.y+=(p.ty-p.y)*(still?1:.08);g.fillRect(p.x,p.y,3,3)}
+ if(on&&!still)requestAnimationFrame(draw)}
+function size(){W=fx.width=fx.clientWidth;H=fx.height=280;pts=[];shape();draw()}
+document.fonts.ready.then(()=>{size();addEventListener('resize',size);
+ let burst=false;
+ new IntersectionObserver(e=>{const v=e[0].isIntersecting;if(v&&!on){if(!burst&&!still){burst=true;for(const p of pts){const a=Math.random()*7,d=Math.random()*W*.6;p.x=W/2+Math.cos(a)*d;p.y=H/2+Math.sin(a)*d}}on=true;draw()}else on=v}).observe(fx);
+ if(!still)setInterval(()=>{if(on){w=(w+1)%4;shape()}},2600)});
+</script>
